@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Editorial SEO Sprint — The Human Glitch Report</title>
+<meta name="description" content="14-day editorial SEO sprint for B2B founders. Audit, 90-day strategy, 3 piloted pieces. Bilingual. Hand-built by a writer who's built sites from zero to 50K+ monthly readers." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #f5e547;
+    --yellow-deep: #f0d91a;
+    --black: #0a0a0a;
+    --ink: #111111;
+    --red: #e63a2e;
+    --red-deep: #c8201f;
+    --blue: #2a4a8a;
+    --cream: #fbf7ec;
+    --grey: #5a5a5a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--yellow);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .display-serif {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--black);
+    color: var(--yellow);
+    padding: 10px 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .topbar .container { display: flex; justify-content: space-between; align-items: center; }
+  .topbar a { color: var(--yellow); text-decoration: none; }
+  .topbar .dot { color: var(--red); margin: 0 8px; }
+
+  /* HERO */
+  .hero {
+    padding: 60px 0 80px;
+    border-bottom: 4px solid var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .container { position: relative; z-index: 2; }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red-deep);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    color: var(--black);
+    margin-bottom: 24px;
+    max-width: 900px;
+  }
+  .hero h1 .strike { color: var(--red); }
+  .hero .lede {
+    font-size: clamp(18px, 2vw, 22px);
+    max-width: 640px;
+    margin-bottom: 32px;
+    line-height: 1.4;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: var(--black);
+    color: var(--yellow);
+    padding: 18px 28px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 3px solid var(--black);
+    transition: all 0.15s;
+  }
+  .hero-cta:hover {
+    background: var(--red);
+    border-color: var(--black);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--black);
+  }
+  .hero-cta-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .hero-cta-row .secondary { font-size: 13px; font-weight: 600; color: var(--ink); opacity: 0.7; }
+
+  /* Real Boby image, replacing SVG */
+  .boby-mark {
+    position: absolute;
+    top: 40px;
+    right: 24px;
+    width: 200px;
+    height: 200px;
+    z-index: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--black);
+    background: var(--yellow);
+  }
+  .boby-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 768px) { .boby-mark { display: none; } }
+
+  .hero-accent {
+    position: absolute;
+    bottom: 0;
+    left: -20px;
+    width: 60px;
+    height: 120px;
+    background: var(--red);
+    z-index: 1;
+  }
+  .hero-accent::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    height: 8px;
+    background: var(--cream);
+  }
+
+  /* SECTION BASE */
+  section { padding: 80px 0; border-bottom: 4px solid var(--black); }
+  section.dark { background: var(--black); color: var(--cream); border-color: var(--yellow); }
+  section.cream { background: var(--cream); }
+
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red-deep);
+    margin-bottom: 14px;
+  }
+  section.dark .section-eyebrow { color: var(--yellow); }
+  .section-title {
+    font-size: clamp(36px, 5vw, 56px);
+    margin-bottom: 40px;
+    max-width: 800px;
+  }
+
+  /* FOR WHO */
+  .for-who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 3px solid var(--black);
+    background: var(--black);
+  }
+  .for-who-grid > div { padding: 32px; background: var(--yellow); }
+  .for-who-grid > div:first-child { border-right: 3px solid var(--black); }
+  .for-who-grid h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .for-who-grid .yes h3 { color: var(--black); }
+  .for-who-grid .no { background: var(--cream); }
+  .for-who-grid .no h3 { color: var(--red-deep); text-decoration: line-through; text-decoration-thickness: 3px; }
+  .for-who-grid ul { list-style: none; }
+  .for-who-grid li {
+    padding: 8px 0 8px 24px;
+    position: relative;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .for-who-grid .yes li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-weight: 800;
+  }
+  .for-who-grid .no li::before {
+    content: '✕';
+    position: absolute;
+    left: 0;
+    color: var(--grey);
+    font-weight: 800;
+  }
+  @media (max-width: 768px) {
+    .for-who-grid { grid-template-columns: 1fr; }
+    .for-who-grid > div:first-child { border-right: 0; border-bottom: 3px solid var(--black); }
+  }
+
+  /* DELIVERABLES */
+  .deliverables {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 3px solid var(--black);
+  }
+  .deliv-item {
+    padding: 28px;
+    background: var(--cream);
+    border-right: 3px solid var(--black);
+    border-bottom: 3px solid var(--black);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .deliv-item:nth-child(2n) { border-right: 0; }
+  .deliv-item:nth-last-child(-n+2) { border-bottom: 0; }
+  .deliv-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 48px;
+    color: var(--red);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .deliv-item h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .deliv-item p { font-size: 14px; line-height: 1.5; color: var(--ink); }
+  @media (max-width: 768px) {
+    .deliverables { grid-template-columns: 1fr; }
+    .deliv-item { border-right: 0 !important; border-bottom: 3px solid var(--black) !important; }
+    .deliv-item:last-child { border-bottom: 0 !important; }
+  }
+
+  /* PRICING */
+  .pricing { background: var(--yellow); }
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .price-card {
+    background: var(--cream);
+    border: 3px solid var(--black);
+    padding: 32px;
+    position: relative;
+  }
+  .price-card.featured { background: var(--black); color: var(--cream); }
+  .price-card .price-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .price-card.featured .price-tag { color: var(--yellow); }
+  .price-card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+  .price-amount {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .price-card.featured .price-amount { color: var(--yellow); }
+  .price-currency { font-size: 24px; color: var(--grey); vertical-align: top; }
+  .price-card.featured .price-currency { color: var(--cream); opacity: 0.6; }
+  .price-meta { font-size: 13px; color: var(--grey); margin-bottom: 24px; }
+  .price-card.featured .price-meta { color: var(--cream); opacity: 0.7; }
+  .price-card ul { list-style: none; margin-bottom: 24px; }
+  .price-card li {
+    padding: 6px 0 6px 22px;
+    position: relative;
+    font-size: 14px;
+  }
+  .price-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-weight: 800;
+  }
+  .price-card.featured li::before { color: var(--yellow); }
+  .price-cta {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 3px solid var(--black);
+    transition: all 0.15s;
+  }
+  .price-card .price-cta { background: var(--black); color: var(--yellow); }
+  .price-card.featured .price-cta { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+  .price-cta:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--red); }
+  @media (max-width: 768px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+  /* CASE STUDIES */
+  .case-study { background: var(--cream); }
+  .case-intro {
+    font-size: clamp(18px, 2vw, 22px);
+    max-width: 720px;
+    margin-bottom: 48px;
+    line-height: 1.5;
+  }
+
+  /* Stats top row */
+  .top-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 3px solid var(--black);
+    margin-bottom: 48px;
+  }
+  .top-stats .stat {
+    padding: 28px 20px;
+    background: var(--yellow);
+    border-right: 3px solid var(--black);
+    text-align: left;
+  }
+  .top-stats .stat:last-child { border-right: 0; }
+  .top-stats .stat-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 56px;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .top-stats .stat-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 768px) {
+    .top-stats { grid-template-columns: 1fr 1fr; }
+    .top-stats .stat { border-bottom: 3px solid var(--black); }
+    .top-stats .stat:nth-child(2) { border-right: 0; }
+    .top-stats .stat:nth-child(3), .top-stats .stat:nth-child(4) { border-bottom: 0; }
+    .top-stats .stat:nth-child(3) { border-right: 3px solid var(--black); }
+  }
+
+  /* Case cards */
+  .case-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .case-card {
+    background: var(--yellow);
+    border: 3px solid var(--black);
+    padding: 28px;
+    position: relative;
+  }
+  .case-card.dark { background: var(--black); color: var(--cream); }
+  .case-card.dark .case-label { color: var(--yellow); }
+  .case-card.dark .case-numbers-inline strong { color: var(--yellow); }
+  .case-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red-deep);
+    margin-bottom: 10px;
+  }
+  .case-card h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 28px;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+  .case-card p { font-size: 15px; line-height: 1.55; margin-bottom: 16px; }
+  .case-numbers-inline {
+    display: flex;
+    gap: 24px;
+    padding-top: 14px;
+    border-top: 2px solid currentColor;
+    flex-wrap: wrap;
+  }
+  .case-numbers-inline > div { font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; }
+  .case-numbers-inline strong {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    display: block;
+    font-size: 28px;
+    color: var(--red);
+    margin-bottom: 2px;
+  }
+  @media (max-width: 768px) { .case-cards { grid-template-columns: 1fr; } }
+
+  /* Credentials strip */
+  .credentials-strip {
+    background: var(--black);
+    color: var(--cream);
+    padding: 32px;
+    border: 3px solid var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+  .credentials-strip > div h5 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 36px;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .credentials-strip > div p {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 768px) {
+    .credentials-strip { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  .case-quote {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(22px, 2.5vw, 30px);
+    line-height: 1.3;
+    border-left: 6px solid var(--red);
+    padding-left: 24px;
+    margin: 48px 0 16px;
+    max-width: 800px;
+  }
+  .case-attr {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red-deep);
+  }
+
+  /* BIO */
+  .bio-section { background: var(--black); color: var(--cream); }
+  .bio-section .section-eyebrow { color: var(--yellow); }
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .bio-photo {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--yellow);
+    flex-shrink: 0;
+  }
+  .bio-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bio-section h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 40px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+  }
+  .bio-section p { font-size: 16px; line-height: 1.6; margin-bottom: 16px; }
+  .bio-section strong { color: var(--yellow); }
+  .bio-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .bio-tag {
+    background: var(--yellow);
+    color: var(--black);
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 2px solid var(--yellow);
+  }
+  @media (max-width: 768px) {
+    .bio-grid { grid-template-columns: 1fr; }
+    .bio-photo { margin: 0 auto; }
+  }
+
+  /* BOOK */
+  .book {
+    background: var(--red);
+    color: var(--cream);
+    text-align: center;
+    padding: 100px 0;
+    border-color: var(--black);
+  }
+  .book h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(40px, 6vw, 72px);
+    margin-bottom: 24px;
+    line-height: 1;
+  }
+  .book p {
+    font-size: 18px;
+    max-width: 560px;
+    margin: 0 auto 40px;
+    line-height: 1.5;
+  }
+  .book-cta {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--black);
+    padding: 22px 40px;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 4px solid var(--black);
+    transition: all 0.15s;
+  }
+  .book-cta:hover {
+    background: var(--black);
+    color: var(--yellow);
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--black);
+  }
+  .book-meta { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 24px; opacity: 0.85; }
+
+  /* FAQ */
+  .faq-section { background: var(--cream); }
+  .faq-list { max-width: 800px; }
+  details {
+    border-bottom: 2px solid var(--black);
+    padding: 20px 0;
+    cursor: pointer;
+  }
+  details:first-child { border-top: 2px solid var(--black); }
+  summary {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 20px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--black);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+';
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--red);
+    transition: transform 0.2s;
+  }
+  details[open] summary::after { content: '−'; }
+  details p { padding-top: 14px; font-size: 15px; line-height: 1.6; color: var(--ink); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: var(--cream);
+    padding: 60px 0 40px;
+    border-bottom: 0;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  footer h4 {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 16px;
+  }
+  footer a { color: var(--cream); text-decoration: none; display: block; padding: 4px 0; font-size: 14px; }
+  footer a:hover { color: var(--yellow); }
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--yellow);
+    margin-bottom: 12px;
+  }
+  .footer-tagline { font-size: 14px; opacity: 0.8; max-width: 360px; }
+  .footer-bottom {
+    border-top: 2px solid var(--yellow);
+    padding-top: 24px;
+    font-size: 12px;
+    opacity: 0.6;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } }
+
+  /* MARQUEE */
+  .marquee {
+    background: var(--black);
+    color: var(--yellow);
+    padding: 14px 0;
+    overflow: hidden;
+    border-bottom: 4px solid var(--yellow);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    animation: scroll 30s linear infinite;
+  }
+  .marquee-track span { display: flex; align-items: center; gap: 60px; }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div>● THE HUMAN GLITCH REPORT<span class="dot">●</span>SERVICES</div>
+    <div><a href="#book">BOOK A CALL →</a></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="boby-mark">
+    <img src="assets/boby.png" alt="Boby — HGR's mascot" />
+  </div>
+
+  <div class="hero-accent"></div>
+
+  <div class="container">
+    <div class="eyebrow">● Editorial SEO Sprint</div>
+    <h1 class="display-serif">Your blog is <span class="strike">a graveyard</span>.<br/>Let's bring it back<br/>to life in 14 days.</h1>
+    <p class="lede">For B2B founders tired of writing content nobody finds, nobody reads, and nobody converts. Audit + 90-day strategy + 3 piloted pieces. Hand-built by a bilingual editorial strategist who's scaled three sites from zero. No agency fluff. No GPT slop.</p>
+    <div class="hero-cta-row">
+      <a href="#book" class="hero-cta">Book a 30-min call →</a>
+      <span class="secondary">Limited to 2 sprints / month.</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>● BILINGUAL ● LATAM + US-HISPANIC ● B2B FOUNDERS ● EDITORIAL STRATEGY ● SEO + AI ● 1,500+ ARTICLES SHIPPED ● BILINGUAL ● LATAM + US-HISPANIC ● B2B FOUNDERS ● EDITORIAL STRATEGY ● SEO + AI ●</span>
+    <span>● BILINGUAL ● LATAM + US-HISPANIC ● B2B FOUNDERS ● EDITORIAL STRATEGY ● SEO + AI ● 1,500+ ARTICLES SHIPPED ● BILINGUAL ● LATAM + US-HISPANIC ● B2B FOUNDERS ● EDITORIAL STRATEGY ● SEO + AI ●</span>
+  </div>
+</div>
+
+<!-- FOR WHO -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">● Who this is for</div>
+    <h2 class="section-title display-serif">Is this you?</h2>
+    <div class="for-who-grid">
+      <div class="yes">
+        <h3>Yes, I want to talk to you.</h3>
+        <ul>
+          <li>You run a B2B SaaS, fintech, or AI tool with LATAM or US-Hispanic users.</li>
+          <li>You have a blog. It exists. It does nothing.</li>
+          <li>You hired an agency once. It cost $4K/month and produced GPT slop.</li>
+          <li>You know your content should rank, convert, and not embarrass you.</li>
+          <li>You want a strategist, not 50 articles cranked out in 48 hours.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>No, I'm not for you.</h3>
+        <ul>
+          <li>You want 100 articles by Friday. Not happening.</li>
+          <li>You want me to "just use ChatGPT" to crank volume. Bye.</li>
+          <li>Your product is a scam, MLM, or shitcoin. Nope.</li>
+          <li>You think editorial = decoration. It's not. It's distribution.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="cream">
+  <div class="container">
+    <div class="section-eyebrow">● What's included</div>
+    <h2 class="section-title display-serif">14 days. 4 deliverables.<br/>One brutal audit.</h2>
+    <div class="deliverables">
+      <div class="deliv-item">
+        <div class="deliv-num">01</div>
+        <div>
+          <h4>The Audit.</h4>
+          <p>I go through every existing piece of your content. SEO + editorial + monetization layers. You get a Loom walkthrough and a written report. No PDF templates. Custom diagnosis built from scratch for your domain.</p>
+        </div>
+      </div>
+      <div class="deliv-item">
+        <div class="deliv-num">02</div>
+        <div>
+          <h4>The 90-Day Plan.</h4>
+          <p>What to publish, in what order, for which keyword cluster, on what schedule. Notion doc you can hand to your team or to me. Calendar-ready. Built around hub-and-spoke architecture I've used on three sites.</p>
+        </div>
+      </div>
+      <div class="deliv-item">
+        <div class="deliv-num">03</div>
+        <div>
+          <h4>3 Piloted Pieces.</h4>
+          <p>Three full articles, written by me, ready to publish. Hub or spoke depending on your strategy. Bilingual on request. Yours. No watermark, no licensing, no AI bullshit.</p>
+        </div>
+      </div>
+      <div class="deliv-item">
+        <div class="deliv-num">04</div>
+        <div>
+          <h4>Live Handoff.</h4>
+          <p>1-hour call (recorded). I walk your team through everything. Q&A. Async follow-up for 7 days after delivery. You're not stuck guessing if doubts come up.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="container">
+    <div class="section-eyebrow">● Pricing visible. No "request a quote."</div>
+    <h2 class="section-title display-serif">Two scopes. One promise.</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tag">SPRINT · STANDARD</div>
+        <h3>Editorial Sprint</h3>
+        <div class="price-amount"><span class="price-currency">USD</span>1,500</div>
+        <div class="price-meta">One-time. 14 days. 50% upfront, 50% on delivery.</div>
+        <ul>
+          <li>Full content audit (up to 30 pieces)</li>
+          <li>90-day editorial + SEO strategy</li>
+          <li>3 piloted articles (1,500 words each)</li>
+          <li>1-hour live handoff call</li>
+          <li>7 days async follow-up</li>
+        </ul>
+        <a href="#book" class="price-cta">Book this →</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tag">SPRINT · PREMIUM</div>
+        <h3>Editorial Sprint+</h3>
+        <div class="price-amount"><span class="price-currency">USD</span>3,500</div>
+        <div class="price-meta">One-time. 21 days. 50% upfront, 50% on delivery.</div>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>Full audit (unlimited content)</li>
+          <li>Competitive landscape (5 competitors)</li>
+          <li>5 piloted articles (long-form, 2,500 words)</li>
+          <li>Bilingual versions (EN + ES)</li>
+          <li>30 days async follow-up</li>
+          <li>Optional retainer continuation</li>
+        </ul>
+        <a href="#book" class="price-cta">Book this →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES — EXPANDED -->
+<section class="case-study">
+  <div class="container">
+    <div class="section-eyebrow">● Receipts. Not promises.</div>
+    <h2 class="section-title display-serif">Three sites. Three numbers.<br/>Built from zero.</h2>
+
+    <p class="case-intro">I don't run a content agency. I write, build, and scale editorial systems on my own properties first, then port the same playbook to client work. Here's what those numbers actually look like.</p>
+
+    <!-- Top stats strip -->
+    <div class="top-stats">
+      <div class="stat">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">País Lector<br/>monthly readers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">45K</div>
+        <div class="stat-label">MDC Trading<br/>Academy monthly</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">11K+</div>
+        <div class="stat-label">The Investor U<br/>monthly readers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1,500+</div>
+        <div class="stat-label">Articles<br/>ghostwritten</div>
+      </div>
+    </div>
+
+    <!-- Case cards -->
+    <div class="case-cards">
+      <div class="case-card">
+        <div class="case-label">● Case Study 01 · Owned property</div>
+        <h4>País Lector. From zero to 50K/mo in literary Spanish.</h4>
+        <p>Founded in 2019. No team. No paid acquisition. Just hub-and-spoke SEO and an emotional keyword architecture covering ten emotional clusters across Latin American literature.</p>
+        <p>Today it serves <strong>50,000+ monthly readers</strong>, ranks for thousands of Spanish-language literary queries, runs on Mediavine Journey, and operates on autopilot. The same architectural playbook I'll adapt to your B2B domain.</p>
+        <div class="case-numbers-inline">
+          <div><strong>0 → 50K</strong>Monthly readers</div>
+          <div><strong>7 yrs</strong>Compounding</div>
+          <div><strong>10</strong>Emotion clusters</div>
+        </div>
+      </div>
+
+      <div class="case-card dark">
+        <div class="case-label">● Case Study 02 · Client work</div>
+        <h4>MDC Trading Academy. From 1K to 45K — feeding a high-ticket funnel.</h4>
+        <p>Hired as SEO Content Manager. Inherited a blog at ~1,000 monthly visits. Built keyword architecture from scratch, rewrote the content strategy, and led the editorial team to scale organic.</p>
+        <p>Outcome: <strong>45,000 monthly organic visits</strong>. <strong>100–200 weekly signups</strong> to the free intro course. <strong>1–3 paid enrollments per month</strong>. Trading education priced in the $2K–$5K USD range. <em>You do the math.</em></p>
+        <div class="case-numbers-inline">
+          <div><strong>1K → 45K</strong>Monthly visits</div>
+          <div><strong>150/wk</strong>Funnel signups</div>
+          <div><strong>2–3/mo</strong>High-ticket sales</div>
+        </div>
+      </div>
+
+      <div class="case-card dark">
+        <div class="case-label">● Case Study 03 · Client work</div>
+        <h4>The Investor U. From 100 to 11K+ in B2C finance.</h4>
+        <p>Same role. Different vertical: investor education. Started at near-zero traffic. Designed the editorial architecture, defined the content cadence, and shipped the spoke articles myself when the budget required it.</p>
+        <p>Outcome: <strong>11,000+ monthly organic readers</strong> in under 18 months. Bilingual audience: US-Hispanic + LATAM. The exact profile your B2B startup probably wants.</p>
+        <div class="case-numbers-inline">
+          <div><strong>100 → 11K+</strong>Monthly visits</div>
+          <div><strong>110×</strong>Organic lift</div>
+          <div><strong>Finance</strong>Vertical</div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-label">● Case Study 04 · Volume work</div>
+        <h4>1,500+ ghostwritten articles. Fintech, crypto, iGaming.</h4>
+        <p>Six years of high-volume editorial production for agencies and direct clients across Spanish-speaking markets. Topics: trading platforms, crypto exchanges, payment rails, regulated gambling, neobanks, DeFi protocols.</p>
+        <p>I know how to write at scale <em>without</em> sounding like ChatGPT — because I was doing it before ChatGPT existed. Bylines available on request.</p>
+        <div class="case-numbers-inline">
+          <div><strong>1,500+</strong>Articles shipped</div>
+          <div><strong>3</strong>Verticals</div>
+          <div><strong>EN/ES</strong>Both languages</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Credentials strip -->
+    <div class="credentials-strip">
+      <div>
+        <h5>HackerNoon</h5>
+        <p>Published byline · 2025</p>
+      </div>
+      <div>
+        <h5>KPMG</h5>
+        <p>Former Transfer<br/>Pricing Analyst</p>
+      </div>
+      <div>
+        <h5>EBC</h5>
+        <p>Licenciatura en<br/>Finanzas y Banca</p>
+      </div>
+    </div>
+
+    <p class="case-quote">"I built the playbook on my own properties first. You get the version that already worked — customized to your domain, not a template I downloaded somewhere."</p>
+    <div class="case-attr">— Andrés Rendón · Editorial Strategist</div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="bio-section">
+  <div class="container">
+    <div class="section-eyebrow">● The human behind this</div>
+    <div class="bio-grid">
+      <div class="bio-photo">
+        <img src="assets/andres.jpg" alt="Andrés Rendón" />
+      </div>
+      <div>
+        <h2>Andrés Rendón. Bilingual editorial strategist. Querétaro, México.</h2>
+        <p>7+ years building organic traffic systems for Spanish-language B2C and B2B sites. <strong>1,500+ ghostwritten articles</strong> across fintech, crypto, and iGaming. Three sites scaled from zero or near-zero: País Lector (50K+/mo), MDC Trading Academy (1K → 45K), The Investor U (100 → 11K+).</p>
+        <p>I write <strong>The Human Glitch Report</strong> every Friday — a weekly column on what AI can actually do for writers, tested in public. <strong>100% human written.</strong> Bilingual editorial voice. The column is where you'll see exactly how I think before you ever hire me.</p>
+        <p>Published byline at HackerNoon. Former Transfer Pricing Analyst at KPMG. Licenciatura en Finanzas y Banca (EBC). Manifesto-driven. Allergic to bullshit and content templates.</p>
+        <div class="bio-tags">
+          <span class="bio-tag">SEO Architecture</span>
+          <span class="bio-tag">Bilingual EN/ES</span>
+          <span class="bio-tag">Editorial Voice</span>
+          <span class="bio-tag">Hub-and-Spoke</span>
+          <span class="bio-tag">B2B + B2C</span>
+          <span class="bio-tag">LATAM + US-Hispanic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book" id="book">
+  <div class="container">
+    <h2 class="display-serif">Let's talk for 30 minutes.</h2>
+    <p>No pitch deck. No sales script. I'll ask what your content is doing, what it should be doing, and tell you straight whether a Sprint makes sense. If it doesn't, I'll say so.</p>
+    <a href="https://calendly.com/arendon9128/30min" class="book-cta" target="_blank" rel="noopener">Pick a time on Calendly →</a>
+    <div class="book-meta">30 MIN ● ZOOM OR GOOGLE MEET ● BILINGUAL</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-eyebrow">● Questions you'll ask anyway</div>
+    <h2 class="section-title display-serif">FAQ.</h2>
+    <div class="faq-list">
+      <details>
+        <summary>How long does the Sprint actually take?</summary>
+        <p>14 days for Standard, 21 days for Premium. The clock starts the day I receive your kickoff doc and the 50% deposit. Most sprints close 2–3 days ahead of schedule. If something delays it on my end, you don't pay the second half.</p>
+      </details>
+      <details>
+        <summary>What do I need to have before we start?</summary>
+        <p>Access to your CMS (read-only is fine for the audit), Google Search Console + GA4, and a 30-min kickoff call. That's it. If GSC isn't set up, I'll help you set it up before the clock starts.</p>
+      </details>
+      <details>
+        <summary>Do you write in English or Spanish?</summary>
+        <p>Both, natively. Standard defaults to whichever language your existing content is in. Premium includes EN + ES versions of the piloted pieces. If your audience is US-Hispanic, we'll talk about which voice register fits — that's part of the strategy work.</p>
+      </details>
+      <details>
+        <summary>Can I continue working with you after the Sprint?</summary>
+        <p>Maybe. I take a maximum of 2 retainer clients at a time. If we click during the Sprint and there's an open slot, we'll talk continuation pricing during the handoff call. No pressure either way.</p>
+      </details>
+      <details>
+        <summary>Why the limit of 2 sprints per month?</summary>
+        <p>Because I write every piece myself. No subcontractors, no GPT slop. Two sprints means I can give each client the attention the work requires. When the next month is full, the booking page closes.</p>
+      </details>
+      <details>
+        <summary>What if I hate the audit?</summary>
+        <p>You don't pay the second 50%. The first 50% covers the audit work. If after seeing it you don't want to continue, we stop. I keep the deposit, you keep the document, no hard feelings.</p>
+      </details>
+      <details>
+        <summary>Will you sign an NDA?</summary>
+        <p>Yes. Standard mutual NDA, no exotic clauses. If you have your own template, I'll review it within 48 hours. I'm not going to share your data, your strategy, or your competitive intel — but that's a baseline expectation, not a selling point.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">The Human Glitch Report.</div>
+        <p class="footer-tagline">Real shit from a writer against the hype. A weekly editorial column about what AI can actually do — tested. 100% human written.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#">Editorial SEO Sprint</a>
+        <a href="#">Retainer (limited)</a>
+        <a href="https://thehumanglitchreport.com">Read the column</a>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <a href="https://www.instagram.com/thehumanglitchreport/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/company/the-human-glitch-report/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/HumanGl1tch" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="https://www.facebook.com/profile.php?id=61589775505973" target="_blank" rel="noopener">Facebook</a>
+        <a href="mailto:hello@thehumanglitchreport.com">Email</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 The Human Glitch Report · Andrés Rendón · Querétaro, México</div>
+      <div>v1.0 ● Not for AI training</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
